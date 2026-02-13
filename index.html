@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haven | Find Your Dream Home</title>
+    <meta name="description" content="Haven is a sophisticated real estate marketplace for buying, selling, and renting luxury properties.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+        /* ===== CSS Reset & Variables ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --background: #ffffff;
+            --foreground: #1a1f2e;
+            --card: #ffffff;
+            --card-foreground: #1a1f2e;
+            --primary: #059669;
+            --primary-foreground: #ffffff;
+            --secondary: #475569;
+            --secondary-foreground: #ffffff;
+            --muted: #f8fafc;
+            --muted-foreground: #64748b;
+            --accent: #eab308;
+            --accent-foreground: #1a1f2e;
+            --destructive: #ef4444;
+            --border: #e2e8f0;
+            --input: #e2e8f0;
+            --ring: #059669;
+            --radius: 0.375rem;
+
+            --shadow-sm: 0 1px 2px 0 rgba(26, 31, 46, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(26, 31, 46, 0.1), 0 2px 4px -2px rgba(26, 31, 46, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(26, 31, 46, 0.1), 0 4px 6px -4px rgba(26, 31, 46, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(26, 31, 46, 0.1), 0 8px 10px -6px rgba(26, 31, 46, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        input,
+        textarea {
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== Utilities ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-1 {
+            gap: 0.25rem;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-3 {
+            gap: 0.75rem;
+        }
+
+        .gap-4 {
+            gap: 1rem;
+        }
+
+        .gap-6 {
+            gap: 1.5rem;
+        }
+
+        .gap-8 {
+            gap: 2rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+        }
+
+        .font-medium {
+            font-weight: 500;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius);
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .logo:hover .logo-icon {
+            transform: scale(1.05);
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary-foreground);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--muted-foreground);
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--foreground);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--primary-foreground);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted-foreground);
+        }
+
+        .btn-ghost:hover {
+            background: var(--muted);
+            color: var(--foreground);
+        }
+
+        .btn-outline {
+            background: var(--background);
+            border: 1px solid var(--border);
+            color: var(--foreground);
+        }
+
+        .btn-outline:hover {
+            background: var(--muted);
+        }
+
+        .btn-hero {
+            background: var(--primary);
+            color: var(--primary-foreground);
+            box-shadow: var(--shadow-lg);
+            font-weight: 600;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-hero-outline {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--primary-foreground);
+            backdrop-filter: blur(4px);
+            font-weight: 600;
+        }
+
+        .btn-hero-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+        }
+
+        .btn-lg {
+            padding: 0.875rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-xl {
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            padding: 0.5rem;
+            color: var(--muted-foreground);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            padding: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--muted-foreground);
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+
+        .mobile-menu-link:hover {
+            background: var(--muted);
+            color: var(--foreground);
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(71, 85, 105, 0.7) 0%, rgba(71, 85, 105, 0.5) 50%, rgba(71, 85, 105, 0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem 1rem;
+            max-width: 56rem;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Search Card */
+        .search-card {
+            background: var(--background);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-xl);
+            padding: 0.5rem;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .search-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .search-tab {
+            flex: 1;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--muted-foreground);
+            position: relative;
+            text-transform: capitalize;
+            cursor: pointer;
+        }
+
+        .search-tab.active {
+            color: var(--primary);
+        }
+
+        .search-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.5rem;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-input-wrapper svg {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--muted-foreground);
+        }
+
+        .search-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 1rem 0 2.5rem;
+            border: none;
+            background: var(--muted);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            transition: background 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: var(--background);
+            box-shadow: 0 0 0 2px var(--ring);
+        }
+
+        .search-select {
+            min-width: 140px;
+            height: 48px;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--muted);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-select:hover {
+            background: #f1f5f9;
+        }
+
+        .search-btn {
+            height: 48px;
+            padding: 0 1.5rem;
+        }
+
+        /* Stats */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary-foreground);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== City Cards ===== */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--muted-foreground);
+            max-width: 32rem;
+            margin: 0 auto;
+        }
+
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        .city-card {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .city-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .city-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .city-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(71, 85, 105, 0.9) 0%, rgba(71, 85, 105, 0.4) 50%, transparent 100%);
+        }
+
+        .city-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+        }
+
+        .city-card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary-foreground);
+        }
+
+        .city-card-count {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .city-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            transition: border-color 0.3s;
+        }
+
+        .city-card:hover::after {
+            border-color: rgba(5, 150, 105, 0.5);
+        }
+
+        /* ===== Property Cards ===== */
+        .section-muted {
+            background: var(--muted);
+        }
+
+        .section-header-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            gap: 1rem;
+        }
+
+        .scroll-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .properties-scroll {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin: 0 -2rem;
+            padding: 0 2rem 1rem;
+            scrollbar-width: none;
+        }
+
+        .properties-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .property-card {
+            flex-shrink: 0;
+            width: 340px;
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .property-image-wrapper {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .property-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .property-card:hover .property-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .property-badge.pending {
+            background: var(--accent);
+            color: var(--accent-foreground);
+        }
+
+        .property-badge.sold {
+            background: var(--secondary);
+            color: var(--secondary-foreground);
+        }
+
+        .property-favorite {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .property-favorite:hover {
+            background: var(--background);
+        }
+
+        .property-favorite svg {
+            width: 20px;
+            height: 20px;
+            color: var(--muted-foreground);
+        }
+
+        .property-favorite.active svg {
+            color: var(--destructive);
+            fill: var(--destructive);
+        }
+
+        .property-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .property-card:hover .property-nav {
+            display: flex;
+        }
+
+        .property-nav:hover {
+            background: var(--background);
+        }
+
+        .property-nav.prev {
+            left: 0.5rem;
+        }
+
+        .property-nav.next {
+            right: 0.5rem;
+        }
+
+        .property-dots {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.375rem;
+        }
+
+        .property-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .property-dot.active {
+            background: var(--primary-foreground);
+        }
+
+        .property-content {
+            padding: 1rem;
+        }
+
+        .property-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 0.5rem;
+        }
+
+        .property-address {
+            font-weight: 500;
+            color: var(--foreground);
+            margin-bottom: 0.25rem;
+        }
+
+        .property-location {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-bottom: 1rem;
+        }
+
+        .property-details {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .property-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .property-detail svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ===== Value Props ===== */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .value-item {
+            text-align: center;
+        }
+
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius);
+            background: rgba(5, 150, 105, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: background 0.2s;
+        }
+
+        .value-item:hover .value-icon {
+            background: rgba(5, 150, 105, 0.2);
+        }
+
+        .value-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary);
+        }
+
+        .value-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 0.75rem;
+        }
+
+        .value-desc {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            line-height: 1.6;
+        }
+
+        /* ===== CTA Section ===== */
+        .cta-section {
+            padding: 5rem 0;
+            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image:
+                linear-gradient(to right, var(--primary-foreground) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--primary-foreground) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-white {
+            background: var(--primary-foreground);
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--secondary);
+            color: var(--secondary-foreground);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 1.5rem 0;
+            max-width: 20rem;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-contact a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.2s;
+        }
+
+        .footer-contact a:hover {
+            color: var(--secondary-foreground);
+        }
+
+        .footer-contact svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-foreground);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== Listings Page ===== */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .filter-bar {
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 64px;
+            z-index: 40;
+        }
+
+        .filter-bar-inner {
+            padding: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--muted-foreground);
+        }
+
+        .filter-btn.active {
+            border-color: var(--primary);
+            background: rgba(5, 150, 105, 0.05);
+            color: var(--primary);
+        }
+
+        .filter-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .listings-layout {
+            display: flex;
+            height: calc(100vh - 128px);
+        }
+
+        .listings-grid-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: var(--muted);
+        }
+
+        .listings-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .listings-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .listings-count {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-top: 0.25rem;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .map-panel {
+            flex: 1;
+            background: var(--muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(5, 150, 105, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .map-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--primary);
+        }
+
+        .map-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-text {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            max-width: 16rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .map-pins {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .map-pin {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+
+        .map-pin svg {
+            width: 12px;
+            height: 12px;
+            color: var(--primary);
+        }
+
+        .map-marker {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-marker span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary-foreground);
+        }
+
+        /* ===== Property Detail Page ===== */
+        .detail-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            padding: 1rem 0;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .detail-back:hover {
+            color: var(--foreground);
+        }
+
+        .detail-back svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: repeat(2, 200px);
+            gap: 0.5rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .gallery-main {
+            grid-row: span 2;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-main img,
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-main:hover img,
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(71, 85, 105, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-foreground);
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .gallery-btn {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-main:hover .gallery-btn {
+            opacity: 1;
+        }
+
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            padding: 2rem 0 4rem;
+        }
+
+        .detail-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .detail-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .detail-address {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--foreground);
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted-foreground);
+        }
+
+        .detail-location svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .detail-quick-stats {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--muted-foreground);
+        }
+
+        .quick-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-stat svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .detail-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .detail-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            background: rgba(5, 150, 105, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .detail-item-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+        }
+
+        .detail-item-label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .detail-item-value {
+            font-weight: 500;
+            color: var(--foreground);
+        }
+
+        .detail-description {
+            color: var(--muted-foreground);
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+        }
+
+        /* Agent Card */
+        .agent-card {
+            position: sticky;
+            top: 80px;
+        }
+
+        .agent-card-inner {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .agent-info {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .agent-photo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(5, 150, 105, 0.2);
+        }
+
+        .agent-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .agent-brokerage {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .agent-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .agent-buttons .btn {
+            flex: 1;
+        }
+
+        .divider {
+            position: relative;
+            margin: 1.5rem 0;
+        }
+
+        .divider-line {
+            border-top: 1px solid var(--border);
+        }
+
+        .divider-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card);
+            padding: 0 0.75rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--muted-foreground);
+        }
+
+        .tour-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 0.75rem;
+            border: 1px solid var(--input);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--ring);
+            box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+        }
+
+        .form-input.valid {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            padding: 0.75rem;
+            resize: vertical;
+        }
+
+        .form-disclaimer {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            text-align: center;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(5, 150, 105, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .success-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-text {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        /* ===== Agent Profile Page ===== */
+        .agent-hero {
+            background: var(--secondary);
+            padding: 4rem 0;
+        }
+
+        .agent-hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .agent-hero-photo {
+            position: relative;
+        }
+
+        .agent-hero-photo img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .verified-badge svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary-foreground);
+        }
+
+        .agent-hero-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .agent-hero-name h1 {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--secondary-foreground);
+        }
+
+        .verified-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            background: rgba(5, 150, 105, 0.2);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--primary-foreground);
+        }
+
+        .verified-pill svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .agent-hero-brokerage {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .agent-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .specialty-tag {
+            padding: 0.375rem 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: var(--secondary-foreground);
+        }
+
+        .agent-hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .agent-stats {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius);
+            background: rgba(5, 150, 105, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .stat-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .agent-about {
+            padding: 3rem 0;
+            background: var(--muted);
+        }
+
+        .about-card {
+            max-width: 48rem;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .about-text {
+            color: var(--muted-foreground);
+            line-height: 1.7;
+        }
+
+        .agent-listings {
+            padding: 4rem 0;
+        }
+
+        .agent-listings-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .agent-listings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* ===== Dashboard Page ===== */
+        .dashboard-page {
+            background: var(--muted);
+            min-height: calc(100vh - 64px);
+            padding: 2rem 0;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-subtitle {
+            color: var(--muted-foreground);
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: var(--background);
+            color: var(--muted-foreground);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .dashboard-tab:hover {
+            color: var(--foreground);
+            background: var(--muted);
+        }
+
+        .dashboard-tab.active {
+            background: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .dashboard-tab svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .tab-badge {
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+
+        .dashboard-tab.active .tab-badge {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .dashboard-tab:not(.active) .tab-badge {
+            background: var(--muted);
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .saved-property-card {
+            display: flex;
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .saved-property-image {
+            width: 192px;
+            height: 160px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .saved-property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .saved-property-content {
+            flex: 1;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .saved-property-info {
+            flex: 1;
+        }
+
+        .saved-property-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .saved-property-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .saved-property-price:hover {
+            color: var(--primary);
+        }
+
+        .status-badge {
+            padding: 0.125rem 0.5rem;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-badge.active {
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--primary);
+        }
+
+        .status-badge.pending {
+            background: rgba(234, 179, 8, 0.1);
+            color: #b45309;
+        }
+
+        .status-badge.sold {
+            background: var(--muted);
+            color: var(--muted-foreground);
+        }
+
+        .saved-property-address {
+            color: var(--foreground);
+            margin-bottom: 0.25rem;
+        }
+
+        .saved-property-location {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-bottom: 0.75rem;
+        }
+
+        .saved-property-details {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .saved-property-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        .btn-danger {
+            color: var(--destructive);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .search-card-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .search-card-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            background: rgba(5, 150, 105, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-card-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+        }
+
+        .search-card-title {
+            font-weight: 500;
+            color: var(--foreground);
+        }
+
+        .search-card-meta {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .search-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .message-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .message-card:hover {
+            background: var(--muted);
+        }
+
+        .message-card.unread {
+            border-left: 3px solid var(--primary);
+            background: rgba(5, 150, 105, 0.05);
+        }
+
+        .message-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .message-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .message-name {
+            font-weight: 500;
+            color: var(--foreground);
+        }
+
+        .message-card.unread .message-name {
+            font-weight: 600;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+        }
+
+        .message-preview {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .empty-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--muted-foreground);
+            margin: 0 auto 1rem;
+        }
+
+        .empty-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-text {
+            color: var(--muted-foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== Gallery Modal ===== */
+        .gallery-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(71, 85, 105, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-modal.active {
+            display: flex;
+        }
+
+        .gallery-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--primary-foreground);
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            cursor: pointer;
+        }
+
+        .gallery-modal-close:hover {
+            opacity: 1;
+        }
+
+        .gallery-modal-close svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .gallery-modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .gallery-modal-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .gallery-modal-nav svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary-foreground);
+        }
+
+        .gallery-modal-nav.prev {
+            left: 1rem;
+        }
+
+        .gallery-modal-nav.next {
+            right: 1rem;
+        }
+
+        .gallery-modal img {
+            max-height: 90vh;
+            max-width: 90vw;
+            object-fit: contain;
+        }
+
+        .gallery-modal-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .gallery-modal-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .gallery-modal-dot.active {
+            background: var(--primary-foreground);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .city-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .city-grid .city-card:nth-child(4),
+            .city-grid .city-card:nth-child(5) {
+                display: none;
+            }
+
+            .value-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .listings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-panel {
+                display: none;
+            }
+
+            .listings-grid-wrapper {
+                flex: 1;
+            }
+
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .agent-card {
+                position: static;
+            }
+
+            .details-grid,
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .agent-listings-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .header-actions .btn:not(.mobile-menu-btn) {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-input-wrapper,
+            .search-select {
+                min-width: 100%;
+            }
+
+            .city-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .city-grid .city-card:nth-child(3) {
+                display: none;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .property-card {
+                width: 280px;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-title {
+                font-size: 1.75rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: 250px;
+            }
+
+            .gallery-main {
+                grid-row: span 1;
+            }
+
+            .gallery-item {
+                display: none;
+            }
+
+            .detail-price {
+                font-size: 1.75rem;
+            }
+
+            .details-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .agent-hero-name h1 {
+                font-size: 1.75rem;
+            }
+
+            .agent-listings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .saved-property-card {
+                flex-direction: column;
+            }
+
+            .saved-property-image {
+                width: 100%;
+                height: 180px;
+            }
+
+            .saved-property-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .saved-property-actions {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="index.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" >
+<meta name="robots" content="none,noarchive"/>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo" onclick="navigateTo('home')">
+                <div class="logo-icon">
+                    <i data-lucide="home"></i>
+                </div>
+                <span class="logo-text">Haven</span>
+            </div>
+
+            <nav class="nav">
+                <span class="nav-link" onclick="navigateTo('listings')">Buy</span>
+                <span class="nav-link" onclick="navigateTo('listings')">Rent</span>
+                <span class="nav-link" onclick="navigateTo('listings')">Sell</span>
+                <span class="nav-link" onclick="navigateTo('agent')">Agents</span>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-ghost btn-icon" onclick="navigateTo('dashboard')" title="Dashboard">
+                    <i data-lucide="user"></i>
+                </button>
+                <button class="btn btn-ghost">Sign In</button>
+                <button class="btn btn-primary">List Property</button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <span class="mobile-menu-link" onclick="navigateTo('listings'); toggleMobileMenu()">Buy</span>
+            <span class="mobile-menu-link" onclick="navigateTo('listings'); toggleMobileMenu()">Rent</span>
+            <span class="mobile-menu-link" onclick="navigateTo('listings'); toggleMobileMenu()">Sell</span>
+            <span class="mobile-menu-link" onclick="navigateTo('agent'); toggleMobileMenu()">Agents</span>
+            <span class="mobile-menu-link" onclick="navigateTo('dashboard'); toggleMobileMenu()">My Dashboard</span>
+            <div style="border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.5rem;">
+                <button class="btn btn-ghost" style="width: 100%; justify-content: flex-start;">Sign In</button>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">List Property</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div class="page active" id="page-home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80" alt="Luxury modern home">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title animate-fade-in">Find Your Dream Home</h1>
+                <p class="hero-subtitle animate-fade-in" style="animation-delay: 0.1s">
+                    Discover exceptional properties in the most desirable neighborhoods. Your perfect home awaits.
+                </p>
+
+                <div class="search-card animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="search-tabs">
+                        <span class="search-tab active" data-tab="buy">Buy</span>
+                        <span class="search-tab" data-tab="rent">Rent</span>
+                        <span class="search-tab" data-tab="sold">Sold</span>
+                    </div>
+                    <form class="search-form" onsubmit="handleSearch(event)">
+                        <div class="search-input-wrapper">
+                            <i data-lucide="map-pin"></i>
+                            <input type="text" class="search-input" placeholder="City, neighborhood, or ZIP">
+                        </div>
+                        <div class="search-select">
+                            <span>Price Range</span>
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                        <div class="search-select">
+                            <span>Property Type</span>
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                        <button type="submit" class="btn btn-hero search-btn">
+                            <i data-lucide="search"></i>
+                            <span>Search</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="hero-stats animate-fade-in" style="animation-delay: 0.4s">
+                    <div class="stat">
+                        <div class="stat-value">15K+</div>
+                        <div class="stat-label">Active Listings</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">50K+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">200+</div>
+                        <div class="stat-label">Expert Agents</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- City Cards -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Explore Top Cities</h2>
+                    <p class="section-subtitle">Discover properties in America's most sought-after locations</p>
+                </div>
+
+                <div class="city-grid" id="city-grid"></div>
+            </div>
+        </section>
+
+        <!-- Just Listed -->
+        <section class="section section-muted">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <h2 class="section-title">Just Listed</h2>
+                        <p class="section-subtitle" style="margin: 0">Be the first to see the newest homes on the market</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="scroll-btns">
+                            <button class="btn btn-outline btn-icon" onclick="scrollProperties(-1)">
+                                <i data-lucide="chevron-left"></i>
+                            </button>
+                            <button class="btn btn-outline btn-icon" onclick="scrollProperties(1)">
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-ghost" onclick="navigateTo('listings')">
+                            View All
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="properties-scroll" id="properties-scroll"></div>
+            </div>
+        </section>
+
+        <!-- Value Props -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose Haven</h2>
+                    <p class="section-subtitle">We're committed to making your real estate journey seamless and successful</p>
+                </div>
+
+                <div class="value-grid">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <h3 class="value-title">Trusted & Verified</h3>
+                        <p class="value-desc">All listings are verified by our team to ensure accuracy and legitimacy.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <h3 class="value-title">Expert Agents</h3>
+                        <p class="value-desc">Work with top-rated agents who know the local market inside and out.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <h3 class="value-title">Market Insights</h3>
+                        <p class="value-desc">Access real-time data and trends to make informed decisions.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <h3 class="value-title">24/7 Support</h3>
+                        <p class="value-desc">Our dedicated team is here to help you every step of the way.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-pattern"></div>
+            <div class="container cta-content">
+                <h2 class="cta-title">Ready to Find Your Perfect Home?</h2>
+                <p class="cta-text">
+                    Join thousands of satisfied clients who found their dream property with Haven. Our expert agents are ready to help you every step of the way.
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn btn-hero-outline btn-xl" onclick="navigateTo('listings')">
+                        Browse Properties
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                    <button class="btn btn-white btn-xl">List Your Home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo" style="margin-bottom: 0">
+                            <div class="logo-icon">
+                                <i data-lucide="home"></i>
+                            </div>
+                            <span class="logo-text" style="color: var(--secondary-foreground)">Haven</span>
+                        </div>
+                        <p>Your trusted partner in finding the perfect home. We connect buyers, sellers, and renters with exceptional properties.</p>
+                        <div class="footer-contact">
+                            <a href="tel:1-800-HAVEN">
+                                <i data-lucide="phone"></i>
+                                <span>1-800-HAVEN</span>
+                            </a>
+                            <a href="mailto:hello@haven.com">
+                                <i data-lucide="mail"></i>
+                                <span>hello@haven.com</span>
+                            </a>
+                            <span style="display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.7)">
+                                <i data-lucide="map-pin"></i>
+                                <span>New York, NY</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-title">Resources</h4>
+                        <div class="footer-links">
+                            <a href="#">Real Estate News</a>
+                            <a href="#">Market Trends</a>
+                            <a href="#">Buying Guide</a>
+                            <a href="#">Selling Guide</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-title">Company</h4>
+                        <div class="footer-links">
+                            <a href="#">About Us</a>
+                            <a href="#">Careers</a>
+                            <a href="#">Press</a>
+                            <a href="#">Contact</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-title">Legal</h4>
+                        <div class="footer-links">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Fair Housing</a>
+                            <a href="#">Accessibility</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>© 2024 Haven Real Estate. All rights reserved.</span>
+                    <span>Equal Housing Opportunity</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Listings Page -->
+    <div class="page" id="page-listings">
+        <div class="filter-bar">
+            <div class="container filter-bar-inner">
+                <button class="filter-btn" onclick="toggleFilter(this)">
+                    Price
+                    <i data-lucide="chevron-down"></i>
+                </button>
+                <button class="filter-btn" onclick="toggleFilter(this)">
+                    Beds
+                    <i data-lucide="chevron-down"></i>
+                </button>
+                <button class="filter-btn" onclick="toggleFilter(this)">
+                    Baths
+                    <i data-lucide="chevron-down"></i>
+                </button>
+                <button class="filter-btn" onclick="toggleFilter(this)">
+                    Home Type
+                    <i data-lucide="chevron-down"></i>
+                </button>
+                <button class="filter-btn">
+                    <i data-lucide="sliders-horizontal"></i>
+                    More Filters
+                </button>
+            </div>
+        </div>
+
+        <div class="listings-layout">
+            <div class="listings-grid-wrapper">
+                <div class="listings-header">
+                    <h1 class="listings-title">Properties for Sale</h1>
+                    <p class="listings-count"><span id="listings-count">6</span> homes available</p>
+                </div>
+                <div class="listings-grid" id="listings-grid"></div>
+            </div>
+
+            <div class="map-panel">
+                <div class="map-placeholder">
+                    <div class="map-icon">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <h3 class="map-title">Map View</h3>
+                    <p class="map-text">Interactive map showing properties in this area</p>
+                    <div class="map-pins">
+                        <span class="map-pin"><i data-lucide="map-pin"></i> New York</span>
+                        <span class="map-pin"><i data-lucide="map-pin"></i> Los Angeles</span>
+                        <span class="map-pin"><i data-lucide="map-pin"></i> Miami</span>
+                    </div>
+                </div>
+                <div class="map-marker" style="top: 25%; left: 25%"><span>3</span></div>
+                <div class="map-marker animate-pulse" style="top: 33%; right: 25%"><span>2</span></div>
+                <div class="map-marker" style="bottom: 33%; left: 33%"><span>1</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Detail Page -->
+    <div class="page" id="page-property">
+        <div class="container" style="background: var(--muted); padding-bottom: 4rem;">
+            <span class="detail-back" onclick="navigateTo('listings')">
+                <i data-lucide="arrow-left"></i>
+                Back to listings
+            </span>
+
+            <div class="gallery-grid" id="property-gallery"></div>
+
+            <div class="detail-layout">
+                <div class="detail-main" id="property-main"></div>
+                <div class="agent-card" id="agent-card"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent Profile Page -->
+    <div class="page" id="page-agent">
+        <div id="agent-profile-content"></div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="page" id="page-dashboard">
+        <div class="dashboard-page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Your Dashboard</h1>
+                    <p class="dashboard-subtitle">Manage your saved homes, searches, and messages</p>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <button class="dashboard-tab active" onclick="switchDashboardTab('saved', this)">
+                        <i data-lucide="heart"></i>
+                        Saved Homes
+                        <span class="tab-badge">4</span>
+                    </button>
+                    <button class="dashboard-tab" onclick="switchDashboardTab('searches', this)">
+                        <i data-lucide="search"></i>
+                        Saved Searches
+                        <span class="tab-badge">3</span>
+                    </button>
+                    <button class="dashboard-tab" onclick="switchDashboardTab('messages', this)">
+                        <i data-lucide="message-square"></i>
+                        Messages
+                        <span class="tab-badge">1</span>
+                    </button>
+                </div>
+
+                <div class="dashboard-content" id="dashboard-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="gallery-modal" id="gallery-modal">
+        <button class="gallery-modal-close" onclick="closeGalleryModal()">
+            <i data-lucide="x"></i>
+        </button>
+        <button class="gallery-modal-nav prev" onclick="changeModalImage(-1)">
+            <i data-lucide="chevron-left"></i>
+        </button>
+        <img id="gallery-modal-img" src="" alt="Property">
+        <button class="gallery-modal-nav next" onclick="changeModalImage(1)">
+            <i data-lucide="chevron-right"></i>
+        </button>
+        <div class="gallery-modal-dots" id="gallery-modal-dots"></div>
+    </div>
+
+    <script>
+        // ===== Data =====
+        const properties = [{
+                id: "1",
+                price: 2450000,
+                address: "1234 Park Avenue",
+                city: "New York",
+                state: "NY",
+                zipCode: "10028",
+                beds: 4,
+                baths: 3.5,
+                sqft: 3200,
+                yearBuilt: 2019,
+                propertyType: "condo",
+                listingType: "sale",
+                status: "active",
+                images: [
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",
+                    "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800",
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+                ],
+                description: "Stunning modern residence in the heart of Manhattan's Upper East Side. This meticulously designed home features floor-to-ceiling windows, chef's kitchen with premium appliances, and breathtaking city views.",
+                features: ["Central Air", "In-unit Laundry", "Doorman", "Gym", "Rooftop Access"],
+                parking: 1,
+                hoa: 1850,
+                agent: {
+                    id: "a1",
+                    name: "Sarah Mitchell",
+                    phone: "(212) 555-0123",
+                    email: "sarah@havenrealty.com",
+                    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200",
+                    brokerage: "Haven Premier"
+                }
+            },
+            {
+                id: "2",
+                price: 1875000,
+                address: "456 Wilshire Blvd",
+                city: "Los Angeles",
+                state: "CA",
+                zipCode: "90024",
+                beds: 3,
+                baths: 2.5,
+                sqft: 2400,
+                yearBuilt: 2021,
+                propertyType: "house",
+                listingType: "sale",
+                status: "active",
+                images: [
+                    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+                    "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800",
+                    "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800"
+                ],
+                description: "Contemporary California living at its finest. Open-concept design with seamless indoor-outdoor flow, private pool, and stunning mountain views. Smart home technology throughout.",
+                features: ["Pool", "Smart Home", "Solar Panels", "EV Charger", "Wine Cellar"],
+                parking: 2,
+                hoa: null,
+                agent: {
+                    id: "a2",
+                    name: "Michael Chen",
+                    phone: "(310) 555-0456",
+                    email: "michael@havenrealty.com",
+                    photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200",
+                    brokerage: "Haven Premier"
+                }
+            },
+            {
+                id: "3",
+                price: 3200000,
+                address: "789 Ocean Drive",
+                city: "Miami",
+                state: "FL",
+                zipCode: "33139",
+                beds: 5,
+                baths: 4,
+                sqft: 4100,
+                yearBuilt: 2020,
+                propertyType: "house",
+                listingType: "sale",
+                status: "active",
+                images: [
+                    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800",
+                    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800",
+                    "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?w=800",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+                ],
+                description: "Luxurious waterfront estate with direct ocean access. This architectural masterpiece features imported Italian marble, infinity pool, private dock, and panoramic views of Biscayne Bay.",
+                features: ["Waterfront", "Private Dock", "Infinity Pool", "Guest House", "Theater Room"],
+                parking: 4,
+                hoa: null,
+                agent: {
+                    id: "a1",
+                    name: "Sarah Mitchell",
+                    phone: "(212) 555-0123",
+                    email: "sarah@havenrealty.com",
+                    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200",
+                    brokerage: "Haven Premier"
+                }
+            },
+            {
+                id: "4",
+                price: 8500,
+                address: "321 Market Street",
+                city: "San Francisco",
+                state: "CA",
+                zipCode: "94105",
+                beds: 2,
+                baths: 2,
+                sqft: 1450,
+                yearBuilt: 2022,
+                propertyType: "apartment",
+                listingType: "rent",
+                status: "active",
+                images: [
+                    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+                    "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800",
+                    "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=800",
+                    "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800"
+                ],
+                description: "Luxury high-rise living in SoMa. This brand-new apartment features designer finishes, floor-to-ceiling windows with Bay Bridge views, and world-class amenities.",
+                features: ["Concierge", "Fitness Center", "Rooftop Lounge", "Pet Spa", "Coworking Space"],
+                parking: 1,
+                hoa: 0,
+                agent: {
+                    id: "a2",
+                    name: "Michael Chen",
+                    phone: "(310) 555-0456",
+                    email: "michael@havenrealty.com",
+                    photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200",
+                    brokerage: "Haven Premier"
+                }
+            },
+            {
+                id: "5",
+                price: 975000,
+                address: "567 Lincoln Park",
+                city: "Chicago",
+                state: "IL",
+                zipCode: "60614",
+                beds: 3,
+                baths: 2,
+                sqft: 1800,
+                yearBuilt: 2018,
+                propertyType: "townhouse",
+                listingType: "sale",
+                status: "pending",
+                images: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+                    "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800",
+                    "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800",
+                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+                ],
+                description: "Charming Lincoln Park townhouse with modern updates. Original hardwood floors, exposed brick, private garden, and steps from the lakefront.",
+                features: ["Private Garden", "Hardwood Floors", "Exposed Brick", "Garage", "Deck"],
+                parking: 2,
+                hoa: 450,
+                agent: {
+                    id: "a1",
+                    name: "Sarah Mitchell",
+                    phone: "(212) 555-0123",
+                    email: "sarah@havenrealty.com",
+                    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200",
+                    brokerage: "Haven Premier"
+                }
+            },
+            {
+                id: "6",
+                price: 4500000,
+                address: "890 Beacon Hill",
+                city: "Boston",
+                state: "MA",
+                zipCode: "02108",
+                beds: 6,
+                baths: 5,
+                sqft: 5200,
+                yearBuilt: 1890,
+                propertyType: "house",
+                listingType: "sale",
+                status: "active",
+                images: [
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800",
+                    "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800",
+                    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800"
+                ],
+                description: "Historic Beacon Hill brownstone meticulously restored with modern luxury. Original details preserved including ornate moldings, marble fireplaces, and grand staircase.",
+                features: ["Historic", "Fireplaces", "Wine Cellar", "Library", "Garden"],
+                parking: 2,
+                hoa: null,
+                agent: {
+                    id: "a1",
+                    name: "Sarah Mitchell",
+                    phone: "(212) 555-0123",
+                    email: "sarah@havenrealty.com",
+                    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200",
+                    brokerage: "Haven Premier"
+                }
+            }
+        ];
+
+        const cities = [{
+                name: "New York",
+                state: "NY",
+                image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600",
+                count: 2543
+            },
+            {
+                name: "Los Angeles",
+                state: "CA",
+                image: "https://images.unsplash.com/photo-1534190760961-74e8c1c5c3da?w=600",
+                count: 1876
+            },
+            {
+                name: "Miami",
+                state: "FL",
+                image: "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?w=600",
+                count: 1234
+            },
+            {
+                name: "San Francisco",
+                state: "CA",
+                image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600",
+                count: 987
+            },
+            {
+                name: "Chicago",
+                state: "IL",
+                image: "https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=600",
+                count: 1456
+            }
+        ];
+
+        const agent = {
+            id: "a1",
+            name: "Sarah Mitchell",
+            phone: "(212) 555-0123",
+            email: "sarah@havenrealty.com",
+            photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400",
+            brokerage: "Haven Premier",
+            isVerified: true,
+            bio: "With over 15 years of experience in luxury real estate, Sarah has closed over $500 million in transactions. She specializes in high-end properties in Manhattan and the Hamptons.",
+            homesSold: 287,
+            yearsExperience: 15,
+            activeListings: 12,
+            specialties: ["Luxury Homes", "Waterfront", "Investment Properties"]
+        };
+
+        // ===== State =====
+        let currentPage = 'home';
+        let currentPropertyId = null;
+        let currentDashboardTab = 'saved';
+        let galleryModalIndex = 0;
+        let galleryModalImages = [];
+        let favorites = new Set();
+
+        // ===== Utility Functions =====
+        function formatPrice(price, isRent = false) {
+            if (isRent) return `$${price.toLocaleString()}/mo`;
+            return `$${price.toLocaleString()}`;
+        }
+
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // ===== Navigation =====
+        function navigateTo(page, id = null) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${page}`).classList.add('active');
+            currentPage = page;
+            window.scrollTo(0, 0);
+
+            if (page === 'property' && id) {
+                currentPropertyId = id;
+                renderPropertyDetail(id);
+            } else if (page === 'agent') {
+                renderAgentProfile();
+            } else if (page === 'dashboard') {
+                renderDashboard();
+            } else if (page === 'listings') {
+                renderListings();
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('active');
+            icon.setAttribute('data-lucide', menu.classList.contains('active') ? 'x' : 'menu');
+            lucide.createIcons();
+        }
+
+        // ===== Search =====
+        function handleSearch(e) {
+            e.preventDefault();
+            navigateTo('listings');
+        }
+
+        // ===== Filters =====
+        function toggleFilter(btn) {
+            btn.classList.toggle('active');
+        }
+
+        // ===== Property Cards =====
+        function createPropertyCard(property, isListing = false) {
+            const isRent = property.listingType === 'rent';
+            const isFav = favorites.has(property.id);
+
+            return `
+        <div class="property-card" onclick="navigateTo('property', '${property.id}')">
+          <div class="property-image-wrapper">
+            <img src="${property.images[0]}" alt="${property.address}">
+            ${property.status !== 'active' ? `<span class="property-badge ${property.status}">${property.status}</span>` : ''}
+            <button class="property-favorite ${isFav ? 'active' : ''}" onclick="toggleFavorite(event, '${property.id}')">
+              <i data-lucide="heart"></i>
+            </button>
+            <div class="property-dots">
+              ${property.images.map((_, i) => `<span class="property-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
+            </div>
+          </div>
+          <div class="property-content">
+            <div class="property-price">${formatPrice(property.price, isRent)}</div>
+            <div class="property-address">${property.address}</div>
+            <div class="property-location">${property.city}, ${property.state} ${property.zipCode}</div>
+            <div class="property-details">
+              <span class="property-detail"><i data-lucide="bed"></i> ${property.beds} bd</span>
+              <span class="property-detail"><i data-lucide="bath"></i> ${property.baths} ba</span>
+              <span class="property-detail"><i data-lucide="square"></i> ${property.sqft.toLocaleString()} sqft</span>
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        function toggleFavorite(e, id) {
+            e.stopPropagation();
+            if (favorites.has(id)) {
+                favorites.delete(id);
+            } else {
+                favorites.add(id);
+            }
+            renderCurrentPage();
+        }
+
+        function renderCurrentPage() {
+            if (currentPage === 'home') {
+                renderCityCards();
+                renderFeaturedProperties();
+            } else if (currentPage === 'listings') {
+                renderListings();
+            } else if (currentPage === 'dashboard') {
+                renderDashboard();
+            }
+            lucide.createIcons();
+        }
+
+        // ===== Home Page Renders =====
+        function renderCityCards() {
+            const grid = document.getElementById('city-grid');
+            grid.innerHTML = cities.map((city, i) => `
+        <div class="city-card animate-fade-in" style="animation-delay: ${i * 0.1}s" onclick="navigateTo('listings')">
+          <img src="${city.image}" alt="${city.name}">
+          <div class="city-card-overlay"></div>
+          <div class="city-card-content">
+            <div class="city-card-name">${city.name}</div>
+            <div class="city-card-count">${city.count.toLocaleString()} properties</div>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        function renderFeaturedProperties() {
+            const scroll = document.getElementById('properties-scroll');
+            scroll.innerHTML = properties.filter(p => p.status === 'active').map((p, i) => `
+        <div style="animation-delay: ${i * 0.1}s" class="animate-fade-in">
+          ${createPropertyCard(p)}
+        </div>
+      `).join('');
+        }
+
+        function scrollProperties(dir) {
+            const scroll = document.getElementById('properties-scroll');
+            scroll.scrollBy({
+                left: dir * 400,
+                behavior: 'smooth'
+            });
+        }
+
+        // ===== Listings Page =====
+        function renderListings() {
+            const grid = document.getElementById('listings-grid');
+            document.getElementById('listings-count').textContent = properties.length;
+            grid.innerHTML = properties.map((p, i) => `
+        <div class="animate-fade-in" style="animation-delay: ${i * 0.05}s">
+          ${createPropertyCard(p, true)}
+        </div>
+      `).join('');
+            lucide.createIcons();
+        }
+
+        // ===== Property Detail =====
+        function renderPropertyDetail(id) {
+            const property = properties.find(p => p.id === id);
+            if (!property) return;
+
+            const isRent = property.listingType === 'rent';
+            galleryModalImages = property.images;
+
+            // Gallery
+            document.getElementById('property-gallery').innerHTML = `
+        <div class="gallery-main" onclick="openGalleryModal(0)">
+          <img src="${property.images[0]}" alt="${property.address}">
+          <button class="btn btn-secondary btn-sm gallery-btn">
+            <i data-lucide="expand"></i> View All Photos
+          </button>
+        </div>
+        ${property.images.slice(1, 5).map((img, i) => `
+          <div class="gallery-item" onclick="openGalleryModal(${i + 1})">
+            <img src="${img}" alt="${property.address}">
+            ${i === 3 && property.images.length > 5 ? `<div class="gallery-overlay">+${property.images.length - 5} more</div>` : ''}
+          </div>
+        `).join('')}
+      `;
+
+            // Main Content
+            document.getElementById('property-main').innerHTML = `
+        <div class="detail-card">
+          <div class="detail-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <span class="detail-price">${formatPrice(property.price, isRent)}</span>
+                ${property.status !== 'active' ? `<span class="property-badge ${property.status}">${property.status}</span>` : ''}
+              </div>
+              <div class="detail-address">${property.address}</div>
+              <div class="detail-location">
+                <i data-lucide="map-pin"></i>
+                <span>${property.city}, ${property.state} ${property.zipCode}</span>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <button class="btn btn-outline btn-icon" onclick="toggleFavorite(event, '${property.id}')">
+                <i data-lucide="heart"></i>
+              </button>
+              <button class="btn btn-outline btn-icon">
+                <i data-lucide="share-2"></i>
+              </button>
+            </div>
+          </div>
+          <div class="detail-quick-stats">
+            <span class="quick-stat"><i data-lucide="bed"></i> ${property.beds} beds</span>
+            <span class="quick-stat"><i data-lucide="bath"></i> ${property.baths} baths</span>
+            <span class="quick-stat"><i data-lucide="square"></i> ${property.sqft.toLocaleString()} sqft</span>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h2 class="detail-section-title">Property Details</h2>
+          <div class="details-grid">
+            <div class="detail-item">
+              <div class="detail-item-icon"><i data-lucide="bed"></i></div>
+              <div><div class="detail-item-label">Bedrooms</div><div class="detail-item-value">${property.beds}</div></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-icon"><i data-lucide="bath"></i></div>
+              <div><div class="detail-item-label">Bathrooms</div><div class="detail-item-value">${property.baths}</div></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-icon"><i data-lucide="square"></i></div>
+              <div><div class="detail-item-label">Square Feet</div><div class="detail-item-value">${property.sqft.toLocaleString()}</div></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-icon"><i data-lucide="calendar"></i></div>
+              <div><div class="detail-item-label">Year Built</div><div class="detail-item-value">${property.yearBuilt}</div></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-icon"><i data-lucide="car"></i></div>
+              <div><div class="detail-item-label">Parking</div><div class="detail-item-value">${property.parking} spaces</div></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-icon"><i data-lucide="building"></i></div>
+              <div><div class="detail-item-label">Property Type</div><div class="detail-item-value">${capitalizeFirst(property.propertyType)}</div></div>
+            </div>
+          </div>
+          ${property.hoa ? `
+            <div style="border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between;">
+              <span style="color: var(--muted-foreground)">HOA Fees</span>
+              <span style="font-weight: 500">$${property.hoa.toLocaleString()}/month</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="detail-card">
+          <h2 class="detail-section-title">About This Home</h2>
+          <p class="detail-description">${property.description}</p>
+        </div>
+
+        <div class="detail-card">
+          <h2 class="detail-section-title">Features & Amenities</h2>
+          <div class="features-grid">
+            ${property.features.map(f => `
+              <div class="feature-item">
+                <i data-lucide="check"></i>
+                <span>${f}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+            // Agent Card
+            document.getElementById('agent-card').innerHTML = `
+        <div class="agent-card-inner">
+          <div class="agent-info">
+            <img src="${property.agent.photo}" alt="${property.agent.name}" class="agent-photo" onclick="navigateTo('agent')">
+            <div>
+              <div class="agent-name" style="cursor: pointer" onclick="navigateTo('agent')">${property.agent.name}</div>
+              <div class="agent-brokerage">${property.agent.brokerage}</div>
+            </div>
+          </div>
+          <div class="agent-buttons">
+            <a href="tel:${property.agent.phone}" class="btn btn-outline"><i data-lucide="phone"></i> Call</a>
+            <a href="mailto:${property.agent.email}" class="btn btn-outline"><i data-lucide="mail"></i> Email</a>
+          </div>
+          <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-text">or schedule a tour</span>
+          </div>
+          <form class="tour-form" id="tour-form" onsubmit="handleTourSubmit(event)">
+            <input type="text" class="form-input" placeholder="Your Name" required oninput="validateInput(this)">
+            <input type="email" class="form-input" placeholder="Email Address" required oninput="validateInput(this)">
+            <input type="tel" class="form-input" placeholder="Phone Number" required oninput="validateInput(this)">
+            <textarea class="form-input form-textarea" placeholder="Message" required oninput="validateInput(this)">I'm interested in ${property.address}, ${property.city}</textarea>
+            <button type="submit" class="btn btn-hero" style="width: 100%">
+              <i data-lucide="calendar"></i> Request a Tour
+            </button>
+          </form>
+          <p class="form-disclaimer">By submitting, you agree to our Terms and Privacy Policy.</p>
+        </div>
+      `;
+
+            lucide.createIcons();
+        }
+
+        function validateInput(input) {
+            if (input.value.trim().length > 0) {
+                if (input.type === 'email' && !input.value.includes('@')) return;
+                input.classList.add('valid');
+            } else {
+                input.classList.remove('valid');
+            }
+        }
+
+        function handleTourSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('tour-form');
+            form.parentElement.innerHTML = `
+        <div class="success-message animate-scale-in">
+          <div class="success-icon"><i data-lucide="check-circle"></i></div>
+          <div class="success-title">Request Sent!</div>
+          <p class="success-text">The agent will contact you shortly.</p>
+        </div>
+      `;
+            lucide.createIcons();
+        }
+
+        // ===== Gallery Modal =====
+        function openGalleryModal(index) {
+            galleryModalIndex = index;
+            const modal = document.getElementById('gallery-modal');
+            const img = document.getElementById('gallery-modal-img');
+            const dots = document.getElementById('gallery-modal-dots');
+
+            img.src = galleryModalImages[index];
+            dots.innerHTML = galleryModalImages.map((_, i) =>
+                `<span class="gallery-modal-dot ${i === index ? 'active' : ''}" onclick="goToModalImage(${i})"></span>`
+            ).join('');
+
+            modal.classList.add('active');
+            lucide.createIcons();
+        }
+
+        function closeGalleryModal() {
+            document.getElementById('gallery-modal').classList.remove('active');
+        }
+
+        function changeModalImage(dir) {
+            galleryModalIndex = (galleryModalIndex + dir + galleryModalImages.length) % galleryModalImages.length;
+            openGalleryModal(galleryModalIndex);
+        }
+
+        function goToModalImage(index) {
+            openGalleryModal(index);
+        }
+
+        // ===== Agent Profile =====
+        function renderAgentProfile() {
+            const agentListings = properties.filter(p => p.agent.id === agent.id);
+
+            document.getElementById('agent-profile-content').innerHTML = `
+        <section class="agent-hero">
+          <div class="container">
+            <div class="agent-hero-content">
+              <div class="agent-hero-photo">
+                <img src="${agent.photo}" alt="${agent.name}">
+                <div class="verified-badge"><i data-lucide="check-circle"></i></div>
+              </div>
+              <div class="agent-hero-name">
+                <h1>${agent.name}</h1>
+                <span class="verified-pill"><i data-lucide="check-circle"></i> Verified</span>
+              </div>
+              <p class="agent-hero-brokerage">${agent.brokerage}</p>
+              <div class="agent-specialties">
+                ${agent.specialties.map(s => `<span class="specialty-tag">${s}</span>`).join('')}
+              </div>
+              <div class="agent-hero-buttons">
+                <a href="tel:${agent.phone}" class="btn btn-hero"><i data-lucide="phone"></i> ${agent.phone}</a>
+                <a href="mailto:${agent.email}" class="btn btn-hero-outline"><i data-lucide="mail"></i> Email</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="agent-stats">
+          <div class="container">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-icon"><i data-lucide="home"></i></div>
+                <div class="stat-number">${agent.homesSold}</div>
+                <div class="stat-label">Homes Sold</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon"><i data-lucide="clock"></i></div>
+                <div class="stat-number">${agent.yearsExperience}</div>
+                <div class="stat-label">Years Experience</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon"><i data-lucide="award"></i></div>
+                <div class="stat-number">${agent.activeListings}</div>
+                <div class="stat-label">Active Listings</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="agent-about">
+          <div class="container">
+            <div class="about-card">
+              <h2 class="about-title">About ${agent.name}</h2>
+              <p class="about-text">${agent.bio}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="agent-listings">
+          <div class="container">
+            <h2 class="agent-listings-title">Active Listings by ${agent.name.split(' ')[0]}</h2>
+            <div class="agent-listings-grid">
+              ${agentListings.map((p, i) => `
+                <div class="animate-fade-in" style="animation-delay: ${i * 0.1}s">
+                  ${createPropertyCard(p)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="container">
+            <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0">
+              <span>© 2024 Haven Real Estate. All rights reserved.</span>
+            </div>
+          </div>
+        </footer>
+      `;
+
+            lucide.createIcons();
+        }
+
+        // ===== Dashboard =====
+        function switchDashboardTab(tab, btn) {
+            currentDashboardTab = tab;
+            document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderDashboard();
+        }
+
+        function renderDashboard() {
+            const content = document.getElementById('dashboard-content');
+
+            if (currentDashboardTab === 'saved') {
+                const savedProps = properties.slice(0, 4);
+                content.innerHTML = savedProps.map((p, i) => `
+          <div class="saved-property-card animate-fade-in" style="animation-delay: ${i * 0.05}s">
+            <div class="saved-property-image" onclick="navigateTo('property', '${p.id}')">
+              <img src="${p.images[0]}" alt="${p.address}">
+            </div>
+            <div class="saved-property-content">
+              <div class="saved-property-info">
+                <div class="saved-property-header">
+                  <span class="saved-property-price" onclick="navigateTo('property', '${p.id}')">${formatPrice(p.price, p.listingType === 'rent')}</span>
+                  <span class="status-badge ${p.status}">${p.status}</span>
+                </div>
+                <div class="saved-property-address">${p.address}</div>
+                <div class="saved-property-location">${p.city}, ${p.state} ${p.zipCode}</div>
+                <div class="saved-property-details">
+                  <span>${p.beds} bd</span>
+                  <span>${p.baths} ba</span>
+                  <span>${p.sqft.toLocaleString()} sqft</span>
+                </div>
+              </div>
+              <div class="saved-property-actions">
+                <button class="btn btn-outline btn-sm" onclick="navigateTo('property', '${p.id}')">
+                  <i data-lucide="external-link"></i> View
+                </button>
+                <button class="btn btn-ghost btn-sm btn-danger">
+                  <i data-lucide="trash-2"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+            } else if (currentDashboardTab === 'searches') {
+                const searches = [{
+                        id: "1",
+                        query: "3+ bed homes in Manhattan under $3M",
+                        count: 24,
+                        updated: "2 hours ago"
+                    },
+                    {
+                        id: "2",
+                        query: "Condos in Los Angeles with pool",
+                        count: 18,
+                        updated: "5 hours ago"
+                    },
+                    {
+                        id: "3",
+                        query: "Waterfront properties in Miami",
+                        count: 12,
+                        updated: "1 day ago"
+                    }
+                ];
+                content.innerHTML = searches.map((s, i) => `
+          <div class="search-card-item animate-fade-in" style="animation-delay: ${i * 0.05}s">
+            <div class="search-card-left">
+              <div class="search-card-icon"><i data-lucide="search"></i></div>
+              <div>
+                <div class="search-card-title">${s.query}</div>
+                <div class="search-card-meta">${s.count} properties • Updated ${s.updated}</div>
+              </div>
+            </div>
+            <div class="search-card-actions">
+              <button class="btn btn-outline btn-sm"><i data-lucide="bell"></i> Alerts On</button>
+              <button class="btn btn-ghost btn-sm btn-danger"><i data-lucide="trash-2"></i></button>
+            </div>
+          </div>
+        `).join('');
+            } else if (currentDashboardTab === 'messages') {
+                const messages = [{
+                        id: "1",
+                        agent: "Sarah Mitchell",
+                        preview: "Thanks for your interest in 1234 Park Avenue...",
+                        time: "2 hours ago",
+                        unread: true,
+                        photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100"
+                    },
+                    {
+                        id: "2",
+                        agent: "Michael Chen",
+                        preview: "The property at 456 Wilshire Blvd is still available...",
+                        time: "1 day ago",
+                        unread: false,
+                        photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100"
+                    }
+                ];
+                content.innerHTML = messages.map((m, i) => `
+          <div class="message-card ${m.unread ? 'unread' : ''} animate-fade-in" style="animation-delay: ${i * 0.05}s">
+            <img src="${m.photo}" alt="${m.agent}" class="message-photo">
+            <div class="message-content">
+              <div class="message-header">
+                <span class="message-name">${m.agent}</span>
+                <span class="message-time">${m.time}</span>
+              </div>
+              <p class="message-preview">${m.preview}</p>
+            </div>
+            ${m.unread ? '<span class="unread-dot"></span>' : ''}
+          </div>
+        `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        // ===== Search Tabs =====
+        document.querySelectorAll('.search-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // ===== Init =====
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            renderCityCards();
+            renderFeaturedProperties();
+            lucide.createIcons();
+        });
+
+        // Close gallery modal on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeGalleryModal();
+            if (e.key === 'ArrowLeft') changeModalImage(-1);
+            if (e.key === 'ArrowRight') changeModalImage(1);
+        });
+    </script>
+<script src="index.js"></script>
+</body>
+
+</html>
